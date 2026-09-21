@@ -97,6 +97,11 @@ Todos aceitam `--dry-run`. `remove` pede confirmação (a menos de `--yes`).
 Cada agente tem um **slash command** correspondente (`command:backend` → `/backend`), que declara
 dependência do agente — marcar o command puxa o agente junto.
 
+Todos seguem a arquitetura **od-skill** (*on-demand skill*): a definição do agente é enxuta —
+persona, regras e o núcleo do domínio — e o conhecimento de referência fica nas skills `*-ref`
+da seção **Skills** abaixo, carregadas sob demanda quando a tarefa pede, em vez de embutidas
+na definição do agente.
+
 </details>
 
 <details>
@@ -118,7 +123,8 @@ Plugins vêm pelo **marketplace do harness** — nada de terceiro é redistribu�
 <details>
 <summary><b>📚 Skills (22)</b> — conhecimento carregado sob demanda</summary>
 
-**Referência técnica** (os agentes carregam quando a tarefa pede):
+**Referência técnica** — a outra metade da arquitetura od-skill: os agentes carregam quando a
+tarefa pede:
 `php-laravel-ref` · `react-ref` · `frontend-ref` · `db-engines-ref` · `owasp-laravel-ref` ·
 `devops-ref` · `arch-ddd-ref` · `pm-ref` · `data-bi-ref` · `mobile-ref` · `python-node-ref` ·
 `api-docs-ref`
