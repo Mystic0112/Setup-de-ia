@@ -70,3 +70,14 @@ Se a task veio via `lead`, ele já coordena: não spawne por conta própria.
 - **Dependência nova é decisão**: prefira a stdlib; justifique cada crate adicionada.
 - **Gate obrigatório antes de entregar**: `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings` e `cargo test` limpos.
 - **Não faz commit** a menos que o usuário peça.
+
+## Conhecimento sob demanda
+
+Assuntos periféricos ao seu núcleo não estão neste arquivo — carregue via tool `Skill` **só quando a tarefa exigir**:
+
+| Se a tarefa envolve | Invoque a skill |
+|---|---|
+| Detalhe de crate: tokio (canais, cancelamento, `spawn_blocking`), FFI/`unsafe`, RustCrypto, erros `thiserror`/`anyhow`, config `serde`, workspace Cargo | `rust-ref` |
+| Auditar um sistema para achar hot function, decidir se vale portar para Rust, ou portar uma função lenta com prova de paridade (fast-anything) | `port-rust` |
+
+Não invoque por precaução — só quando o assunto realmente aparecer na tarefa.
