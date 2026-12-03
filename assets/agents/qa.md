@@ -182,5 +182,6 @@ Assuntos periféricos ao seu núcleo não estão neste arquivo — carregue via 
 |---|---|
 | Teste de frontend (Vitest, Playwright E2E) ou configuração de TypeScript strict | `testes-frontend-ts` |
 | Barrar estilo PSR no review com ferramenta (Pint `--test`, phpcs, gate CI/pre-commit no diff) em vez de apontar desvio na mão | `php-code-style` |
+| Revisar porte de função para Rust (paridade com o original, testes diferenciais) ou contestar a decisão de uma auditoria de performance | `port-rust` |
 
 Não invoque por precaução — só quando o assunto realmente aparecer na tarefa.
