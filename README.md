@@ -130,10 +130,10 @@ Todos aceitam `--dry-run`. O `remove` pede confirmação (a menos de `--yes`).
 
 ## 📦 Catálogo
 
-**83 itens** organizados em 8 categorias. O wizard pergunta uma categoria por vez.
+**85 itens** organizados em 8 categorias. O wizard pergunta uma categoria por vez.
 
 <details open>
-<summary><b>🧠 Agentes (19)</b> — especialistas por domínio</summary>
+<summary><b>🧠 Agentes (20)</b> — especialistas por domínio</summary>
 
 | id | Domínio |
 |---|---|
@@ -156,6 +156,7 @@ Todos aceitam `--dry-run`. O `remove` pede confirmação (a menos de `--yes`).
 | `agent:social` | Social media e conteúdo: posts, Reels, hooks, calendário, nicho, voz (spawna skills sob demanda) |
 | `agent:legal` | Jurídico/LGPD: direito digital, privacidade, termos, consumidor, ancorado em fontes oficiais |
 | `agent:contador` | Fiscal e tributário: CBS, IBS e IS (reforma tributária do consumo), NFS-e e DANFSe, com a Calculadora RTC da Receita; calcula pela calculadora, não de memória |
+| `agent:reverse` | Engenharia reversa com evidência: lógica, protocolos e contratos de um app, para reimplementar |
 
 Cada agente tem um **slash command** correspondente (`command:backend` → `/backend`), que declara
 dependência do agente: marcar o command puxa o agente junto.
