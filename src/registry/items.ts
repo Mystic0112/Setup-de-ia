@@ -95,6 +95,10 @@ export const CATALOG = CatalogSchema.parse([
 
   // ── Skills de produtividade ─────────────────────────────────────────────
   { id: "skill:codex-code", kind: "skill", name: "codex-code", description: "Delega implementação ao Codex e revisa o resultado com a squad.", targets: ["global", "project"], source: { type: "local", path: "assets/skills/codex-code" }, needsSecret: false },
+  // muse-bridge: código próprio, sem dependências. Só Claude: a entrega usa SendMessage
+  // entre sessões do Desktop. Os dados ficam em ~/.muse-bridge, fora da skill, para o
+  // digest do `remove` continuar batendo.
+  { id: "skill:muse-bridge", kind: "skill", name: "muse-bridge (ponte Muse ↔ Claude)", description: "API local com fila que entrega mensagens do Muse a sessões liberadas do Claude Desktop e devolve a resposta. Requer Node 22.13+.", targets: ["global"], harnesses: ["claude"], source: { type: "local", path: "assets/skills/muse-bridge" }, needsSecret: false },
   { id: "skill:defuddle", kind: "skill", name: "defuddle", description: "Extrai markdown limpo de páginas web, economizando tokens.", targets: ["global", "project"], source: { type: "local", path: "assets/skills/defuddle" }, needsSecret: false },
   { id: "skill:notebooklm", kind: "skill", name: "notebooklm", description: "API completa do Google NotebookLM: fontes, áudio, vídeo, slides.", targets: ["global", "project"], source: { type: "local", path: "assets/skills/notebooklm" }, needsSecret: false },
   { id: "skill:obsidian-cli", kind: "skill", name: "obsidian-cli", description: "Lê, cria e busca notas em vaults do Obsidian.", targets: ["global", "project"], source: { type: "local", path: "assets/skills/obsidian-cli" }, needsSecret: false },
