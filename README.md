@@ -130,10 +130,10 @@ Todos aceitam `--dry-run`. O `remove` pede confirmação (a menos de `--yes`).
 
 ## 📦 Catálogo
 
-**83 itens** organizados em 8 categorias. O wizard pergunta uma categoria por vez.
+**86 itens** organizados em 8 categorias. O wizard pergunta uma categoria por vez.
 
 <details open>
-<summary><b>🧠 Agentes (19)</b> — especialistas por domínio</summary>
+<summary><b>🧠 Agentes (20)</b> — especialistas por domínio</summary>
 
 | id | Domínio |
 |---|---|
@@ -156,6 +156,7 @@ Todos aceitam `--dry-run`. O `remove` pede confirmação (a menos de `--yes`).
 | `agent:social` | Social media e conteúdo: posts, Reels, hooks, calendário, nicho, voz (spawna skills sob demanda) |
 | `agent:legal` | Jurídico/LGPD: direito digital, privacidade, termos, consumidor, ancorado em fontes oficiais |
 | `agent:contador` | Fiscal e tributário: CBS, IBS e IS (reforma tributária do consumo), NFS-e e DANFSe, com a Calculadora RTC da Receita; calcula pela calculadora, não de memória |
+| `agent:reverse` | Engenharia reversa com evidência: lógica, protocolos e contratos de um app, para reimplementar |
 
 Cada agente tem um **slash command** correspondente (`command:backend` → `/backend`), que declara
 dependência do agente: marcar o command puxa o agente junto.
@@ -185,7 +186,7 @@ Plugins vêm pelo **marketplace do harness**: nada de terceiro é redistribuído
 </details>
 
 <details>
-<summary><b>📚 Skills (31)</b> — conhecimento carregado sob demanda</summary>
+<summary><b>📚 Skills (32)</b> — conhecimento carregado sob demanda</summary>
 
 **Referência técnica** (os agentes carregam quando a tarefa pede):
 `php-laravel-ref` · `php-code-style` · `react-ref` · `frontend-ref` · `rust-gui` · `rust-ref` · `port-rust` · `rtc-ref` · `db-engines-ref` ·
@@ -194,6 +195,10 @@ Plugins vêm pelo **marketplace do harness**: nada de terceiro é redistribuído
 
 **Produtividade**:
 `codex-code` · `defuddle` · `notebooklm` · `skill-builder` · `rule` · `dev-browser`
+
+**Integração**: `muse-bridge`, ponte local entre o Muse e sessões do Claude Desktop: API em
+`127.0.0.1` com chave, fila e lista de sessões liberadas (nenhuma vem liberada). Só Claude, Node
+22.13+. Não dá autoridade ao Muse: isso quem define é você, no teu `CLAUDE.md`.
 
 **Obsidian / grafo de conhecimento**:
 `obsidian-cli` · `obsidian-markdown` · `obsidian-bases` · `json-canvas`

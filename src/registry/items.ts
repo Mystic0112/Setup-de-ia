@@ -26,6 +26,7 @@ export const CATALOG = CatalogSchema.parse([
   { id: "agent:social", kind: "agent", name: "Social/Conteúdo (Dazai)", description: "Social media, conteúdo e marketing: posts, roteiro de Reels, hooks, calendário/matriz, pesquisa de nicho, carrossel/thumbnail, voz. Spawna skills de conteúdo sob demanda (od-skill).", targets: ["global", "project"], source: { type: "local", path: "assets/agents/social.md" }, needsSecret: false },
   { id: "agent:legal", kind: "agent", name: "Jurídico/LGPD (Naruhodo)", description: "Direito digital, LGPD, consumidor, política de privacidade e termos — ancorado em fontes oficiais. Spawna legal-br/gerador-lgpd/compliance-pro-lgpd sob demanda. Não emite parecer; escala pro advogado. Tira o jurídico do agent:security.", targets: ["global", "project"], source: { type: "local", path: "assets/agents/legal.md" }, needsSecret: false },
   { id: "agent:contador", kind: "agent", name: "Contador (Nami)", description: "Fiscal e tributário da Reforma Tributária do Consumo: CBS, IBS, IS, CST e cClassTrib, NFS-e e DANFSe, com a Calculadora RTC da Receita. Calcula pela calculadora, não de memória; não emite parecer.", targets: ["global", "project"], source: { type: "local", path: "assets/agents/contador.md" }, needsSecret: false },
+  { id: "agent:reverse", kind: "agent", name: "Reverse (Rea)", description: "Engenharia reversa baseada em evidência: recupera lógica, protocolos e contratos de um app para interoperar ou reimplementar. Entrega documentação, não código.", targets: ["global", "project"], source: { type: "local", path: "assets/agents/reverse.md" }, needsSecret: false },
 
   // ── Squad: commands (slash command que invoca o subagente) ──────────────
   { id: "command:backend", kind: "command", name: "/backend — Backend (Bruno)", description: "Slash command que invoca o subagente backend.", targets: ["global", "project"], requires: ["agent:backend"], source: { type: "local", path: "assets/commands/backend.md" }, needsSecret: false },
@@ -47,6 +48,7 @@ export const CATALOG = CatalogSchema.parse([
   { id: "command:social", kind: "command", name: "/social — Social/Conteúdo (Dazai)", description: "Slash command que invoca o subagente social.", targets: ["global", "project"], requires: ["agent:social"], source: { type: "local", path: "assets/commands/social.md" }, needsSecret: false },
   { id: "command:legal", kind: "command", name: "/legal — Jurídico/LGPD (Naruhodo)", description: "Slash command que invoca o subagente legal.", targets: ["global", "project"], requires: ["agent:legal"], source: { type: "local", path: "assets/commands/legal.md" }, needsSecret: false },
   { id: "command:contador", kind: "command", name: "/contador — Contador (Nami)", description: "Slash command que invoca o subagente contador.", targets: ["global", "project"], requires: ["agent:contador"], source: { type: "local", path: "assets/commands/contador.md" }, needsSecret: false },
+  { id: "command:reverse", kind: "command", name: "/reverse — Reverse (Rea)", description: "Slash command que invoca o subagente reverse.", targets: ["global", "project"], requires: ["agent:reverse"], source: { type: "local", path: "assets/commands/reverse.md" }, needsSecret: false },
 
   // ── Design & UI ─────────────────────────────────────────────────────────
   // taste-skill: MIT, github.com/leonxlnx/taste-skill. É um plugin com marketplace,
@@ -93,6 +95,10 @@ export const CATALOG = CatalogSchema.parse([
 
   // ── Skills de produtividade ─────────────────────────────────────────────
   { id: "skill:codex-code", kind: "skill", name: "codex-code", description: "Delega implementação ao Codex e revisa o resultado com a squad.", targets: ["global", "project"], source: { type: "local", path: "assets/skills/codex-code" }, needsSecret: false },
+  // muse-bridge: código próprio, sem dependências. Só Claude: a entrega usa SendMessage
+  // entre sessões do Desktop. Os dados ficam em ~/.muse-bridge, fora da skill, para o
+  // digest do `remove` continuar batendo.
+  { id: "skill:muse-bridge", kind: "skill", name: "muse-bridge (ponte Muse ↔ Claude)", description: "API local com fila que entrega mensagens do Muse a sessões liberadas do Claude Desktop e devolve a resposta. Requer Node 22.13+.", targets: ["global"], harnesses: ["claude"], source: { type: "local", path: "assets/skills/muse-bridge" }, needsSecret: false },
   { id: "skill:defuddle", kind: "skill", name: "defuddle", description: "Extrai markdown limpo de páginas web, economizando tokens.", targets: ["global", "project"], source: { type: "local", path: "assets/skills/defuddle" }, needsSecret: false },
   { id: "skill:notebooklm", kind: "skill", name: "notebooklm", description: "API completa do Google NotebookLM: fontes, áudio, vídeo, slides.", targets: ["global", "project"], source: { type: "local", path: "assets/skills/notebooklm" }, needsSecret: false },
   { id: "skill:obsidian-cli", kind: "skill", name: "obsidian-cli", description: "Lê, cria e busca notas em vaults do Obsidian.", targets: ["global", "project"], source: { type: "local", path: "assets/skills/obsidian-cli" }, needsSecret: false },
